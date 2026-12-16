@@ -411,88 +411,139 @@ a.vlink{position:relative}
 @font-face{font-family:'Modern Gothic';src:url(media/mhd/font/mg-700.woff2) format('woff2');font-weight:700;font-display:swap}
 body{background:#F7F7F7} .feed::after{background:#F7F7F7}
 .feed.mtv{background:radial-gradient(circle at 1px 1px, rgba(30,30,28,.10) 1.1px, transparent 0) 0 0/26px 26px, #F7F7F7}
-.mtv{--ink2:#1E1E1C; --yel:#FFF88D; --blue:#8FCAEE; --bdk:#2F7FC1; --sky:#E4EFF9; --mg:#757573; --ml:rgba(30,30,28,.12); --mf:'Modern Gothic','Geist',system-ui,sans-serif; font-family:var(--mf); color:var(--ink2)}
+.mtv{--ink2:#1E1E1C; --yel:#FFF88D; --blue:#8FCAEE; --bdk:#2F7FC1; --sky:#E4EFF9; --sky2:#C9E2F7; --mg:#757573; --ml:rgba(30,30,28,.12); --mf:'Modern Gothic','Geist',system-ui,sans-serif; --ez:cubic-bezier(.22,.9,.3,1); font-family:var(--mf); color:var(--ink2)}
 .mtv .back{padding-top:28px; font-size:13.5px}
-.mtv .btn{background:var(--ink2); color:#fff; border-radius:999px; font:500 15px var(--mf); padding:13px 24px}
+.mtv .btn{background:var(--ink2); color:#fff; border-radius:999px; font:500 15px var(--mf); padding:13px 24px; transition:transform .3s var(--ez), box-shadow .3s}
+.mtv .btn:hover{transform:translateY(-2px); box-shadow:0 12px 24px -12px rgba(30,30,28,.5)}
 .mtv .btn.ghost{background:transparent; color:var(--ink2); box-shadow:inset 0 0 0 1px var(--ink2)}
 .mtv .btn svg{width:14px; height:14px}
-.mhero{margin-top:24px; border-radius:24px; overflow:hidden; box-shadow:0 40px 80px -40px rgba(47,127,193,.45); background:var(--sky)}
-.mhero img{display:block; width:100%; height:auto}
-.mintro{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:clamp(32px,6vw,96px); padding-top:80px; align-items:start}
-.mpill{display:inline-block; margin:0 0 20px; background:var(--yel); border-radius:999px; padding:6px 14px; font:500 13px var(--mf)}
-.mintro h1{margin:0 0 26px; font:400 clamp(44px,6vw,84px)/1 var(--mf); letter-spacing:-.03em; max-width:none}
-.mintro h1 em{font-style:normal; color:var(--bdk)}
+/* reveal on scroll */
+.rv{opacity:0; transform:translateY(28px); transition:opacity .8s var(--ez), transform .9s var(--ez); transition-delay:var(--rd,0s)}
+.rv.in{opacity:1; transform:none}
+/* hero */
+.mh{position:relative; margin-top:20px; border-radius:36px; overflow:hidden; background:radial-gradient(70% 90% at 78% 40%, #fff 0, transparent 60%), linear-gradient(180deg,var(--sky) 0,var(--sky2) 100%); padding:clamp(32px,5vw,72px) clamp(22px,4vw,64px); min-height:clamp(420px,42vw,600px); display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); align-items:center; container-type:inline-size}
+.mh .txt{position:relative; z-index:3}
+.mpill{display:inline-block; margin:0 0 22px; background:var(--yel); border-radius:999px; padding:6px 14px; font:500 13px var(--mf)}
+.mh h1{margin:0 0 22px; font:400 clamp(44px,6.4vw,96px)/.98 var(--mf); letter-spacing:-.035em; max-width:none}
+.mh h1 em{font-style:normal; color:var(--bdk)}
+.mh .sub{margin:0; font-size:clamp(15px,1.4vw,18px); line-height:1.55; color:#3a3a38; max-width:30em}
+.mh .art{position:relative; height:100%; min-height:300px}
+.mh .art img{position:absolute; display:block; height:auto; filter:drop-shadow(0 30px 30px rgba(47,127,193,.28))}
+.mh .bottle{width:30%; right:6%; top:10%; transform:rotate(8deg); filter:drop-shadow(0 30px 30px rgba(160,150,40,.25))!important}
+.mh .chew{width:62%; left:4%; top:22%; animation:mfloat 6s ease-in-out infinite}
+.mh .chewy{width:24%; right:2%; bottom:4%; animation:mfloat 7s ease-in-out -2s infinite}
+.mh .rate{position:absolute; left:8%; bottom:6%; z-index:4; background:#fff; border-radius:14px; padding:10px 14px; font-size:13px; box-shadow:0 18px 40px -18px rgba(47,127,193,.5)}
+.mh .rate b{display:block; font-weight:500; font-size:15px} .mh .rate i{font-style:normal; color:#00B67A; letter-spacing:2px}
+@keyframes mfloat{0%,100%{transform:translateY(0) rotate(-6deg)} 50%{transform:translateY(-14px) rotate(-2deg)}}
+.mh .in1,.mh .in2,.mh .in3,.mh .in4{animation:min .9s var(--ez) both}
+.mh .in2{animation-delay:.12s} .mh .in3{animation-delay:.24s} .mh .in4{animation-delay:.36s}
+@keyframes min{from{opacity:0; transform:translateY(22px)}}
+.mh .art .pop{animation:mpop 1s var(--ez) both} .mh .art .pop.d2{animation-delay:.18s} .mh .art .pop.d3{animation-delay:.32s}
+@keyframes mpop{from{opacity:0; transform:translateY(40px) scale(.85)}}
+.mmq{margin-top:20px; overflow:hidden; background:var(--yel); border-radius:999px; white-space:nowrap}
+.mmq span{display:inline-block; padding:13px 0; font:500 clamp(15px,1.6vw,20px) var(--mf); animation:mmq 40s linear infinite}
+@keyframes mmq{to{transform:translateX(-50%)}}
+/* intro */
+.mintro{display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:clamp(32px,6vw,96px); padding-top:88px; align-items:start}
+.mintro h2{margin:0 0 22px; font:400 clamp(32px,3.6vw,52px)/1.04 var(--mf); letter-spacing:-.03em}
 .mintro .story p{margin:0 0 16px; font-size:17px; line-height:1.65; color:#3a3a38; max-width:36em}
 .mintro .acts{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px}
 .mfacts{border-top:2px solid var(--ink2); padding-top:6px}
 .mfacts div{display:grid; grid-template-columns:118px 1fr; gap:14px; padding:14px 0; border-bottom:1px solid var(--ml); font-size:14.5px; line-height:1.5}
 .mfacts span{font:500 13px var(--mf); color:var(--mg)}
-.msec{padding-top:112px}
-.msec-h{display:grid; grid-template-columns:auto 1fr; gap:8px 22px; align-items:baseline; margin-bottom:34px}
+/* sections */
+.msec{padding-top:120px}
+.msec-h{display:grid; grid-template-columns:auto 1fr; gap:8px 22px; align-items:baseline; margin-bottom:36px}
 .msec-h .n{display:grid; place-items:center; width:52px; height:52px; border-radius:50%; background:var(--yel); font:500 18px var(--mf); grid-row:span 2; align-self:start}
 .msec-h h2{margin:0; font:400 clamp(30px,3.2vw,48px)/1.05 var(--mf); letter-spacing:-.025em}
 .msec-h p{margin:0; color:var(--mg); font-size:16px; line-height:1.6; max-width:62ch}
-.mfig{margin:0} .mfig img,.mfig video{display:block; width:100%; height:auto; border-radius:16px}
-.mfig figcaption{padding-top:12px; font:500 13px var(--mf); color:var(--mg)}
-.mswatch{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px}
-.mswatch div{border-radius:16px; padding:64px 16px 14px; font:400 13px var(--mf); color:#fff}
+.mfig{margin:0} .mfig figcaption{padding-top:12px; font:500 13px var(--mf); color:var(--mg)}
+.mswatch{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.mswatch div{border-radius:20px; padding:84px 18px 16px; font:400 13px var(--mf); color:#fff; transition:transform .4s var(--ez)}
+.mswatch div:hover{transform:translateY(-6px)}
 .mswatch div b{display:block; font-size:19px; font-weight:500; margin-bottom:2px}
 .mswatch .lt{color:var(--ink2); box-shadow:inset 0 0 0 1px var(--ml)}
-.mtype{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:20px; margin-top:20px}
-.mtype > div{background:#fff; border-radius:16px; padding:28px; box-shadow:inset 0 0 0 1px var(--ml)}
-.mtype .aa{font:400 clamp(72px,9vw,140px)/1 var(--mf); letter-spacing:-.04em}
+.mtype{display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:14px; margin-top:14px}
+.mtype > div{background:#fff; border-radius:20px; padding:30px; box-shadow:inset 0 0 0 1px var(--ml)}
+.mtype .aa{font:400 clamp(80px,10vw,150px)/1 var(--mf); letter-spacing:-.04em}
 .mtype .w{display:flex; flex-direction:column; justify-content:center; gap:10px; font-size:22px}
 .mtype .w span:nth-child(1){font-weight:300} .mtype .w span:nth-child(3){font-weight:500} .mtype .w span:nth-child(4){font-weight:700}
 .mtype small{display:block; margin-top:14px; font-size:13px; color:var(--mg)}
-.mflow{display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; padding:0; list-style:none}
+/* the page: browser + phone, auto scrolling */
+.mstore{display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:clamp(20px,3vw,44px); align-items:center; background:linear-gradient(180deg,var(--sky) 0,var(--sky2) 100%); border-radius:32px; padding:clamp(20px,4vw,56px)}
+.mstore .bwin{overflow:hidden; background:#fff; border-radius:14px; box-shadow:0 30px 60px -34px rgba(47,127,193,.6), 0 0 0 1px rgba(30,30,28,.08)}
+.mstore .bar{display:flex; align-items:center; gap:7px; padding:10px 14px; background:#F2F4F7; border-bottom:1px solid var(--ml)}
+.mstore .bar i{width:9px; height:9px; border-radius:50%; background:#D3D6DB}
+.mstore .bar span{margin-left:12px; font-size:11.5px; color:var(--mg)}
+.mscr{position:relative; overflow:hidden; aspect-ratio:16/10; background-size:100% auto; background-repeat:no-repeat; background-position:50% 0; animation:mscroll 40s cubic-bezier(.45,0,.55,1) infinite alternate}
+.mstore .phone{width:100%; border-radius:40px; padding:10px; background:var(--ink2); box-shadow:0 30px 60px -30px rgba(47,127,193,.7)}
+.mstore .phone .mscr{aspect-ratio:390/844; border-radius:31px; background-color:#fff; animation-duration:46s}
+@keyframes mscroll{0%,4%{background-position:50% 0} 96%,100%{background-position:50% 100%}}
+.mflow{display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 0; padding:0; list-style:none}
 .mflow li{background:#fff; border-radius:999px; padding:8px 16px; font-size:14px; box-shadow:inset 0 0 0 1px var(--ml)}
 .mflow li b{font-weight:500; color:var(--bdk); margin-right:6px}
-.mpage{display:grid; grid-template-columns:minmax(0,2.1fr) minmax(0,1fr); gap:20px; align-items:start}
-.mscroll{height:min(82vh,820px); overflow:auto; border-radius:16px; background:#fff; box-shadow:inset 0 0 0 1px var(--ml); overscroll-behavior:contain}
-.mscroll img{display:block; width:100%; height:auto; border-radius:0}
-.mphones{display:grid; gap:20px}
-.mphones img{border-radius:22px; box-shadow:0 0 0 6px var(--ink2)}
-.mduo{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:20px}
-.mstack{display:grid; gap:20px}
-.mstats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px}
-.mstats div{background:#fff; border-radius:16px; padding:26px; box-shadow:inset 0 0 0 1px var(--ml)}
-.mstats b{display:block; font:400 clamp(40px,4.6vw,68px)/1 var(--mf); letter-spacing:-.03em}
-.mstats b em{font-style:normal; color:var(--mg); font-size:.5em; margin-left:6px}
+.mvisit{display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-top:18px; font-size:14px; color:var(--mg)}
+.mvisit a{font-weight:500; color:var(--ink2)}
+/* research */
+.mstats{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px}
+.mstats div{background:#fff; border-radius:20px; padding:28px; box-shadow:inset 0 0 0 1px var(--ml)}
+.mstats b{display:block; font:400 clamp(44px,5vw,72px)/1 var(--mf); letter-spacing:-.03em}
+.mstats b small{color:var(--mg); font-size:.42em; margin-left:6px; letter-spacing:0}
 .mstats p{margin:12px 0 0; color:var(--mg); font-size:15px; line-height:1.5}
-.mtable{width:100%; border-collapse:collapse; margin-top:20px; font-size:15px; background:#fff; border-radius:16px; overflow:hidden; box-shadow:inset 0 0 0 1px var(--ml)}
-.mtable th,.mtable td{text-align:left; padding:14px 18px; border-bottom:1px solid var(--ml)}
-.mtable th{font-weight:500; color:var(--mg); font-size:13px}
-.mtable tr:last-child td{border-bottom:0}
-.mtable td:first-child{color:var(--mg)} .mtable .me{background:color-mix(in srgb,var(--yel) 55%,#fff); font-weight:500}
-.mtw{overflow-x:auto}
+.mchart{margin-top:14px; background:#fff; border-radius:20px; padding:30px; box-shadow:inset 0 0 0 1px var(--ml)}
+.mchart h3{margin:0 0 6px; font:500 18px var(--mf)}
+.mchart .lg{display:flex; gap:18px; margin:0 0 22px; font-size:13px; color:var(--mg)} .mchart .lg i{display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:6px; vertical-align:-1px}
+.mrow{display:grid; grid-template-columns:110px 1fr; gap:16px; align-items:center; padding:9px 0}
+.mrow span{font-size:15px} .mrow.me span{font-weight:500}
+.mbars{display:grid; gap:5px}
+.mbars i{display:flex; align-items:center; justify-content:flex-end; height:18px; width:0; border-radius:6px; background:#D8DCE2; font:500 11.5px var(--mf); font-style:normal; color:var(--ink2); padding-right:8px; white-space:nowrap; transition:width 1.4s var(--ez); transition-delay:var(--bd,0s)}
+.mbars i.v{background:#9FA6B0; color:#fff}
+.mrow.me .mbars i{background:var(--yel)} .mrow.me .mbars i.v{background:var(--bdk)}
+.mchart.in .mbars i{width:var(--w)}
 .mnote{margin:14px 0 0; font-size:12.5px; color:var(--mg)}
+/* ads */
 .mads{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:14px}
-.mads .mfig img{aspect-ratio:4/5; object-fit:cover; box-shadow:inset 0 0 0 1px var(--ml)}
-.mvids{display:grid; grid-template-columns:repeat(2,minmax(0,300px)); gap:20px}
-.mvids video{aspect-ratio:9/16; object-fit:cover; background:#000}
-.mvids p{margin:6px 0 0; color:var(--mg); font-size:14.5px; line-height:1.5}
-.mnext{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:20px; margin:0; padding:0; list-style:none; counter-reset:n}
-.mnext li{background:#fff; border-radius:16px; padding:24px; box-shadow:inset 0 0 0 1px var(--ml)}
-.mnext b{display:block; font-weight:500; font-size:18px; margin-bottom:8px}
+.mads img{display:block; width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:16px; box-shadow:0 0 0 1px var(--ml); transition:transform .5s var(--ez), box-shadow .5s}
+.mads figure:hover img{transform:translateY(-8px); box-shadow:0 24px 40px -24px rgba(30,30,28,.45)}
+.mads figcaption b{display:block; color:var(--ink2); font-weight:500; margin-top:2px}
+/* videos */
+.mfilm{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); gap:clamp(24px,5vw,72px); align-items:center; background:var(--ink2); color:#fff; border-radius:32px; padding:clamp(22px,4vw,56px)}
+.mfilm .ft p.k{margin:0 0 16px; display:inline-block; background:var(--yel); color:var(--ink2); border-radius:999px; padding:5px 12px; font-size:13px; font-weight:500}
+.mfilm .ft h3{margin:0 0 18px; font:400 clamp(34px,4vw,60px)/1 var(--mf); letter-spacing:-.03em}
+.mfilm .ft p{margin:0 0 14px; font-size:16px; line-height:1.6; color:rgba(255,255,255,.78); max-width:30em}
+.mfilm .vids{display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px}
+.mfilm .vid{position:relative; aspect-ratio:9/16; border-radius:22px; overflow:hidden; background:#000; box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
+.mfilm video{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block}
+.mfilm .snd{position:absolute; right:10px; bottom:10px; width:38px; height:38px; border-radius:50%; border:1px solid rgba(255,255,255,.4); background:rgba(0,0,0,.45); color:#fff; display:grid; place-items:center; cursor:pointer; backdrop-filter:blur(6px)}
+.mfilm .snd svg{width:17px; height:17px} .mfilm .snd .on{display:none} .mfilm .snd[aria-pressed="true"] .on{display:block} .mfilm .snd[aria-pressed="true"] .off{display:none}
+.mfilm .cap{margin-top:10px; font-size:13px; color:rgba(255,255,255,.7)} .mfilm .cap b{display:block; color:#fff; font-weight:500}
+/* next */
+.mnext{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin:0; padding:0; list-style:none}
+.mnext li{background:#fff; border-radius:20px; padding:26px; box-shadow:inset 0 0 0 1px var(--ml); transition:transform .4s var(--ez)}
+.mnext li:hover{transform:translateY(-6px)}
+.mnext em{display:inline-grid; place-items:center; width:34px; height:34px; border-radius:50%; background:var(--sky); color:var(--bdk); font-style:normal; font-weight:500; font-size:14px; margin-bottom:16px}
+.mnext b{display:block; font-weight:500; font-size:19px; margin-bottom:8px}
 .mnext span{display:block; color:var(--mg); font-size:14.5px; line-height:1.6}
-.mtv .nextb{margin-top:112px; padding:30px 0; border-color:var(--ml)}
+.mtv .nextb{margin-top:120px; padding:30px 0; border-color:var(--ml)}
 .mtv .nextb b{font:400 clamp(30px,3.4vw,48px) var(--mf); letter-spacing:-.02em}
 .mtv .nextb:hover b{color:var(--bdk)}
 .mtv .close{padding-top:112px; padding-bottom:128px}
 .mtv .close h2{font:400 clamp(40px,5vw,72px)/1 var(--mf); letter-spacing:-.03em; max-width:none; margin:18px auto 32px}
 @media (max-width:1100px){ .mads{grid-template-columns:repeat(3,minmax(0,1fr))} }
 @media (max-width:900px){
+ .mh{grid-template-columns:minmax(0,1fr); border-radius:26px; min-height:0} .mh .art{min-height:0; aspect-ratio:1.15} .mh .chew{width:50%; left:8%; top:26%} .mh .bottle{width:27%; right:12%} .mh .rate{left:4%}
  .mintro{grid-template-columns:minmax(0,1fr); padding-top:56px; gap:40px}
- .msec{padding-top:80px} .msec-h{margin-bottom:24px}
+ .msec{padding-top:84px} .msec-h{margin-bottom:24px}
  .mswatch{grid-template-columns:repeat(2,minmax(0,1fr))} .mtype{grid-template-columns:minmax(0,1fr)}
- .mpage{grid-template-columns:minmax(0,1fr)} .mphones{grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px} .mphones img{border-radius:14px; box-shadow:0 0 0 4px var(--ink2)}
- .mscroll{height:70vh}
- .mduo,.mstats,.mnext{grid-template-columns:minmax(0,1fr)} .mstack{gap:14px}
- .mads{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
- .mvids{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px}
- .mtv .nextb{margin-top:80px; padding:22px 0} .mtv .close{padding-top:80px; padding-bottom:96px}
+ .mstore{grid-template-columns:minmax(0,1fr); border-radius:24px} .mstore .phone{max-width:230px; margin:0 auto}
+ .mstats,.mnext{grid-template-columns:minmax(0,1fr)}
+ .mrow{grid-template-columns:84px 1fr}
+ .mads{grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px} .mads figure:last-child{grid-column:1/-1; max-width:50%}
+ .mfilm{grid-template-columns:minmax(0,1fr); border-radius:24px}
+ .mtv .nextb{margin-top:84px; padding:22px 0} .mtv .close{padding-top:80px; padding-bottom:96px}
 }
-@media (max-width:700px){ .mhero{margin-left:-16px; margin-right:-16px; border-radius:0} .mfacts div{grid-template-columns:96px 1fr} }
+@media (max-width:700px){ .mh{margin-left:-4px; margin-right:-4px} .mmq{margin-left:-4px; margin-right:-4px} .mfacts div{grid-template-columns:96px 1fr} }
+@media (prefers-reduced-motion:reduce){ .rv{opacity:1; transform:none; transition:none} .mscr,.mmq span,.mh *{animation:none!important} .mbars i{transition:none} }
 </style>
 <div class="app">
   <aside class="side">
@@ -542,104 +593,109 @@ body{background:#F7F7F7} .feed::after{background:#F7F7F7}
     <div class="page">
       <div class="wrap"><a class="back" href="brand.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 8H3M7 4L3 8l4 4"/></svg> Brand design</a></div>
       <section class="wrap" aria-labelledby="m-h">
-        <div class="mhero"><img src="media/mhd/hero.jpg" alt="The redesigned Motivated Hard+ Drive landing page: Powerful 4-in-1 chew for your best sex ever"></div>
+        <div class="mh">
+          <div class="txt">
+            <p class="mpill in1">Redesign · Motivated</p>
+            <h1 id="m-h" class="in2">Hard+ Drive, <em>redesigned.</em></h1>
+            <p class="sub in3">A new landing page for Motivated's 4-in-1 chew, built on the brand's own language, plus the ad research and creative that drive traffic to it.</p>
+          </div>
+          <div class="art" aria-hidden="true">
+            <img class="bottle pop d2" src="media/mhd/bottle.png" alt="">
+            <img class="chew pop" src="media/mhd/chew.png" alt="">
+            <img class="chewy pop d3" src="media/mhd/chew-y.png" alt="">
+            <div class="rate in4"><b>Excellent</b><i>★★★★★</i> 4.9 · 14K+ reviews</div>
+          </div>
+        </div>
+        <div class="mmq" aria-hidden="true"><span>Get hard in about 15 minutes ✦ Stay ready for up to 36 hours ✦ Free online assessment ✦ Free 2-day discreet delivery ✦ Rated 4.9 from 14,000+ reviews ✦ Get hard in about 15 minutes ✦ Stay ready for up to 36 hours ✦ Free online assessment ✦ Free 2-day discreet delivery ✦ Rated 4.9 from 14,000+ reviews ✦ Get hard in about 15 minutes ✦ Stay ready for up to 36 hours ✦ Free online assessment ✦ Free 2-day discreet delivery ✦ Rated 4.9 from 14,000+ reviews ✦ Get hard in about 15 minutes ✦ Stay ready for up to 36 hours ✦ Free online assessment ✦ Free 2-day discreet delivery ✦ Rated 4.9 from 14,000+ reviews ✦ Get hard in about 15 minutes ✦ Stay ready for up to 36 hours ✦ Free online assessment ✦ Free 2-day discreet delivery ✦ Rated 4.9 from 14,000+ reviews ✦ Get hard in about 15 minutes ✦ Stay ready for up to 36 hours ✦ Free online assessment ✦ Free 2-day discreet delivery ✦ Rated 4.9 from 14,000+ reviews ✦ </span></div>
+      </section>
+      <section class="wrap" aria-label="About the project">
         <div class="mintro">
-          <div class="story">
-            <p class="mpill">Redesign · Motivated</p>
-            <h1 id="m-h">Hard+ Drive, <em>redesigned.</em></h1>
-            <p>A redesign of the Motivated Hard+® Drive landing page, built on the brand's current visual language: Modern Gothic, the brand yellow and the Drive blue, with the brand's own assets.</p>
-            <p>The page walks a visitor from the first question to the first order: a 3-step quiz, the product range, real member videos, Trustpilot reviews and how the treatment works. All copy is taken word for word from motivated.com. On top of the page, a Meta Ad Library study shaped five static ads and two videos.</p>
+          <div class="story rv">
+            <h2>A redesign, not a rebrand.</h2>
+            <p>The Motivated Hard+® Drive landing page, redesigned inside the brand's current visual language: Modern Gothic, the brand yellow, the Drive blue and the brand's own product imagery.</p>
+            <p>The page walks a visitor from the first question to the first order: a 3-step quiz, the product range, member videos, Trustpilot reviews and how the treatment works. All copy is taken word for word from motivated.com.</p>
             <div class="acts">
               <a class="btn" href="https://elimelechcreative-boop.github.io/motivated-hard-plus-drive/index.html" target="_blank" rel="noopener">View the live page <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
               <a class="btn ghost" href="https://elimelechcreative-boop.github.io/motivated-hard-plus-drive/research.html" target="_blank" rel="noopener">Ad research <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12L12 4M5.5 4H12v6.5"/></svg></a>
             </div>
           </div>
-          <div class="mfacts">
+          <div class="mfacts rv" style="--rd:.12s">
             <div><span>Client</span><b>Motivated</b></div>
             <div><span>Industry</span>Men's health, telehealth</div>
             <div><span>Scope</span>Landing page redesign, ad research and ad creative</div>
-            <div><span>Deliverables</span>Responsive landing page (1440 desktop, 390 mobile), 3-step quiz, Meta Ad Library research, 5 static ads, 2 videos</div>
+            <div><span>Deliverables</span>Responsive landing page, 3-step quiz, Meta Ad Library research, 5 static ads, 2 videos</div>
           </div>
         </div>
       </section>
       <section class="wrap msec" aria-labelledby="m-sys">
-        <div class="msec-h"><span class="n">01</span><h2 id="m-sys">The brand, kept.</h2><p>A redesign, not a rebrand. The page stays inside Motivated's own system: the typeface, the yellow highlight pill, the soft blue of the Drive chew and the near-black ink.</p></div>
+        <div class="msec-h rv"><span class="n">01</span><h2 id="m-sys">The brand, kept.</h2><p>The page stays inside Motivated's own system: the typeface, the yellow highlight, the soft blue of the Drive chew and the near-black ink.</p></div>
         <div class="mswatch">
-          <div class="lt" style="background:#FFF88D"><b>Yellow</b>#FFF88D</div>
-          <div class="lt" style="background:#8FCAEE"><b>Drive blue</b>#8FCAEE</div>
-          <div class="lt" style="background:#E4EFF9"><b>Sky</b>#E4EFF9</div>
-          <div style="background:#1E1E1C"><b>Ink</b>#1E1E1C</div>
+          <div class="lt rv" style="background:#FFF88D"><b>Yellow</b>#FFF88D</div>
+          <div class="lt rv" style="background:#8FCAEE; --rd:.08s"><b>Drive blue</b>#8FCAEE</div>
+          <div class="lt rv" style="background:#E4EFF9; --rd:.16s"><b>Sky</b>#E4EFF9</div>
+          <div class="rv" style="background:#1E1E1C; --rd:.24s"><b>Ink</b>#1E1E1C</div>
         </div>
         <div class="mtype">
-          <div><div class="aa">Aa</div><small>Modern Gothic</small></div>
-          <div class="w"><span>Light 300</span><span>Regular 400</span><span>Medium 500</span><span>Bold 700</span></div>
+          <div class="rv"><div class="aa">Aa</div><small>Modern Gothic</small></div>
+          <div class="w rv" style="--rd:.1s"><span>Light 300</span><span>Regular 400</span><span>Medium 500</span><span>Bold 700</span></div>
         </div>
       </section>
       <section class="wrap msec" aria-labelledby="m-page">
-        <div class="msec-h"><span class="n">02</span><h2 id="m-page">The page.</h2><p>One scroll that answers the questions in the order people ask them. Scroll the frame to read the whole page; the phones show the mobile design.</p></div>
-        <ul class="mflow"><li><b>1</b>Hero</li><li><b>2</b>3-step quiz</li><li><b>3</b>You've got options</li><li><b>4</b>Product overview</li><li><b>5</b>Social proof</li><li><b>6</b>How it works</li><li><b>7</b>How Drive works</li></ul>
-        <div class="mpage" style="margin-top:20px">
-          <figure class="mfig"><div class="mscroll" tabindex="0" aria-label="The full landing page, scrollable"><img src="media/mhd/full.jpg" alt="The full desktop landing page, from the hero to how Drive works" loading="lazy" decoding="async"></div><figcaption>Desktop · 1440</figcaption></figure>
-          <div class="mphones">
-            <figure class="mfig"><img src="media/mhd/m1.jpg" alt="Mobile hero" loading="lazy" decoding="async"></figure>
-            <figure class="mfig"><img src="media/mhd/m2.jpg" alt="Mobile product range" loading="lazy" decoding="async"></figure>
-            <figure class="mfig"><img src="media/mhd/m3.jpg" alt="Mobile Motivated Hard+ Drive overview" loading="lazy" decoding="async"><figcaption>Mobile · 390</figcaption></figure>
-          </div>
+        <div class="msec-h rv"><span class="n">02</span><h2 id="m-page">The page.</h2><p>One scroll that answers questions in the order people ask them. Desktop at 1440, mobile at 390.</p></div>
+        <div class="mstore rv">
+          <div class="bwin"><div class="bar"><i></i><i></i><i></i><span>motivated · Hard+ Drive</span></div><div class="mscr" role="img" aria-label="The redesigned landing page on desktop, scrolling from the hero to how Drive works" style="background-image:url(media/mhd/full.jpg)"></div></div>
+          <div class="phone"><div class="mscr" role="img" aria-label="The redesigned landing page on a phone, scrolling" style="background-image:url(media/mhd/mob-full.jpg)"></div></div>
         </div>
-      </section>
-      <section class="wrap msec" aria-labelledby="m-sec">
-        <div class="msec-h"><span class="n">03</span><h2 id="m-sec">Section by section.</h2><p>The product range as cards, the Drive chew with its four ingredients, real members on video, Trustpilot reviews and the three steps to treatment.</p></div>
-        <div class="mstack">
-          <figure class="mfig"><img src="media/mhd/range.jpg" alt="Trusted by millions, personalized to you: the product range" loading="lazy" decoding="async"><figcaption>You've got options</figcaption></figure>
-          <figure class="mfig"><img src="media/mhd/product.jpg" alt="Motivated Hard+ Drive product overview" loading="lazy" decoding="async"><figcaption>Product overview</figcaption></figure>
-          <div class="mduo">
-            <figure class="mfig"><img src="media/mhd/members.jpg" alt="Motivated members on video" loading="lazy" decoding="async"><figcaption>Member videos</figcaption></figure>
-            <figure class="mfig"><img src="media/mhd/reviews.jpg" alt="Don't just take our word for it: Trustpilot reviews" loading="lazy" decoding="async"><figcaption>Reviews</figcaption></figure>
-          </div>
-          <figure class="mfig"><img src="media/mhd/how.jpg" alt="How to get ED treatment online" loading="lazy" decoding="async"><figcaption>How it works</figcaption></figure>
-        </div>
+        <ul class="mflow rv"><li><b>1</b>Hero</li><li><b>2</b>3-step quiz</li><li><b>3</b>You've got options</li><li><b>4</b>Product overview</li><li><b>5</b>Social proof</li><li><b>6</b>How it works</li><li><b>7</b>How Drive works</li></ul>
+        <div class="mvisit rv"><span>The page is live, fully responsive.</span><a href="https://elimelechcreative-boop.github.io/motivated-hard-plus-drive/index.html" target="_blank" rel="noopener">Open the page ↗</a></div>
       </section>
       <section class="wrap msec" aria-labelledby="m-res">
-        <div class="msec-h"><span class="n">04</span><h2 id="m-res">The research.</h2><p>Before making ads, a look at what the category actually runs: Motivated against Rugiet, hims and BlueChew in the Meta Ad Library.</p></div>
+        <div class="msec-h rv"><span class="n">03</span><h2 id="m-res">The research.</h2><p>Before making ads, a look at what the category actually runs: Motivated against Rugiet, hims and BlueChew in the Meta Ad Library.</p></div>
         <div class="mstats">
-          <div><b>~310<em>vs ~1,300</em></b><p>Active ads: Motivated against Rugiet.</p></div>
-          <div><b>2<em>static</em></b><p>Static ads running, next to ~110 video ads. Fresh creative is the gap.</p></div>
-          <div><b>216<em>days</em></b><p>Motivated's strongest ad keeps running. Winners last; Rugiet rotates in 8–30 days.</p></div>
+          <div class="rv"><b><span data-count="310">310</span><small>active ads</small></b><p>Against ~1,300 for Rugiet, the category's volume leader.</p></div>
+          <div class="rv" style="--rd:.1s"><b><span data-count="2">2</span><small>static ads</small></b><p>Running next to ~110 video ads. Fresh creative is the gap.</p></div>
+          <div class="rv" style="--rd:.2s"><b><span data-count="216">216</span><small>days</small></b><p>Motivated's strongest ad keeps running. Winners last; Rugiet rotates in 8–30 days.</p></div>
         </div>
-        <div class="mtw"><table class="mtable">
-          <thead><tr><th></th><th>Motivated</th><th>Rugiet</th><th>hims</th><th>BlueChew</th></tr></thead>
-          <tbody>
-            <tr><td>Active ads</td><td class="me">~310</td><td>~1,300</td><td>~470</td><td>~480</td></tr>
-            <tr><td>Video ads</td><td class="me">~110</td><td>~920</td><td>~330</td><td>~340</td></tr>
-            <tr><td>Strongest ad, days running</td><td class="me">216</td><td>30</td><td>73</td><td>169</td></tr>
-            <tr><td>Pattern</td><td class="me">Long-running winners</td><td>Volume and fast rotation</td><td>Middle ground</td><td>Winners at scale</td></tr>
-          </tbody>
-        </table></div>
+        <div class="mchart rv">
+          <h3>Active ads per brand</h3>
+          <p class="lg"><span><i style="background:#D8DCE2"></i>All active ads</span><span><i style="background:#9FA6B0"></i>Video ads</span></p>
+          <div class="mrow me"><span>Motivated</span><div class="mbars"><i style="--w:23.8%; --bd:0.00s">~310</i><i class="v" style="--w:8.5%; --bd:0.10s">~110</i></div></div>
+          <div class="mrow"><span>Rugiet</span><div class="mbars"><i style="--w:100.0%; --bd:0.10s">~1,300</i><i class="v" style="--w:70.8%; --bd:0.20s">~920</i></div></div>
+          <div class="mrow"><span>hims</span><div class="mbars"><i style="--w:36.2%; --bd:0.20s">~470</i><i class="v" style="--w:25.4%; --bd:0.30s">~330</i></div></div>
+          <div class="mrow"><span>BlueChew</span><div class="mbars"><i style="--w:36.9%; --bd:0.30s">~480</i><i class="v" style="--w:26.2%; --bd:0.40s">~340</i></div></div>
+        </div>
         <p class="mnote">Source: Meta Ad Library, US, active ads, logged-out view, Dec 5 2026.</p>
       </section>
       <section class="wrap msec" aria-labelledby="m-ads">
-        <div class="msec-h"><span class="n">05</span><h2 id="m-ads">Five ads, built on the data.</h2><p>Three built on Motivated's own references and two new concepts. Every message comes from Motivated's site. Each ad ships in 4:5 for feed and 9:16 for Stories and Reels.</p></div>
+        <div class="msec-h rv"><span class="n">04</span><h2 id="m-ads">Five ads, built on the data.</h2><p>Three built on Motivated's own references and two new concepts. Every message comes from Motivated's site. Each ships in 4:5 for feed and 9:16 for Stories and Reels.</p></div>
         <div class="mads">
-          <figure class="mfig"><img src="media/mhd/ad1.jpg" alt="Static ad: 4-in-1 takes the pressure off" loading="lazy" decoding="async"><figcaption>Ad 1 · Reference<br>4-in-1 takes the pressure off</figcaption></figure>
-          <figure class="mfig"><img src="media/mhd/ad2.jpg" alt="Static ad: The 4-in-1 upgrade, ingredient by ingredient" loading="lazy" decoding="async"><figcaption>Ad 2 · Reference<br>The 4-in-1 upgrade, ingredient by ingredient</figcaption></figure>
-          <figure class="mfig"><img src="media/mhd/ad3.jpg" alt="Static ad: More sex. Less stress." loading="lazy" decoding="async"><figcaption>Ad 3 · Reference<br>More sex. Less stress.</figcaption></figure>
-          <figure class="mfig"><img src="media/mhd/ad4.jpg" alt="Static ad: Hard shouldn’t be hard." loading="lazy" decoding="async"><figcaption>Ad 4 · New concept<br>Hard shouldn’t be hard.</figcaption></figure>
-          <figure class="mfig"><img src="media/mhd/ad5.jpg" alt="Static ad: No waiting room." loading="lazy" decoding="async"><figcaption>Ad 5 · New concept<br>No waiting room.</figcaption></figure>
+          <figure class="mfig rv" style="--rd:0.00s"><img src="media/mhd/ad1.jpg" alt="Static ad: 4-in-1 takes the pressure off" loading="lazy" decoding="async"><figcaption>Ad 1 · Reference<b>4-in-1 takes the pressure off</b></figcaption></figure>
+          <figure class="mfig rv" style="--rd:0.08s"><img src="media/mhd/ad2.jpg" alt="Static ad: The 4-in-1 upgrade, ingredient by ingredient" loading="lazy" decoding="async"><figcaption>Ad 2 · Reference<b>The 4-in-1 upgrade, ingredient by ingredient</b></figcaption></figure>
+          <figure class="mfig rv" style="--rd:0.16s"><img src="media/mhd/ad3.jpg" alt="Static ad: More sex. Less stress." loading="lazy" decoding="async"><figcaption>Ad 3 · Reference<b>More sex. Less stress.</b></figcaption></figure>
+          <figure class="mfig rv" style="--rd:0.24s"><img src="media/mhd/ad4.jpg" alt="Static ad: Hard shouldn’t be hard." loading="lazy" decoding="async"><figcaption>Ad 4 · New concept<b>Hard shouldn’t be hard.</b></figcaption></figure>
+          <figure class="mfig rv" style="--rd:0.32s"><img src="media/mhd/ad5.jpg" alt="Static ad: No waiting room." loading="lazy" decoding="async"><figcaption>Ad 5 · New concept<b>No waiting room.</b></figcaption></figure>
         </div>
       </section>
       <section class="wrap msec" aria-labelledby="m-vid">
-        <div class="msec-h"><span class="n">06</span><h2 id="m-vid">Two videos.</h2><p>Video wins everywhere, and Motivated runs ~110 video ads against Rugiet's ~920. Two fresh 9:16 videos for Stories and Reels.</p></div>
-        <div class="mvids">
-          <figure class="mfig"><video src="media/mhd/ugc.mp4" poster="media/mhd/ugc.jpg" controls playsinline preload="none"></video><figcaption>UGC · 0:29 · The text message</figcaption><p>A notification at 18:36 sets up the night, he talks straight to camera, and it lands on the 4-in-1 chew.</p></figure>
-          <figure class="mfig"><video src="media/mhd/sunrise.mp4" poster="media/mhd/sunrise.jpg" controls playsinline muted loop preload="none"></video><figcaption>Mood · 0:06 · Until sunrise</figcaption><p>The nightstand clock runs from 10:47 PM to 8:00 AM while the room goes from night to dawn.</p></figure>
+        <div class="mfilm rv">
+          <div class="ft">
+            <p class="k">05 · Video</p>
+            <h3 id="m-vid">Two videos, because video wins.</h3>
+            <p>Motivated runs ~110 video ads against Rugiet's ~920. Two fresh 9:16 videos for Stories and Reels.</p>
+            <p>A UGC piece, where a text message sets up the night and he talks straight to camera, and a six-second mood loop from 10:47 PM to sunrise.</p>
+          </div>
+          <div class="vids">
+            <div><div class="vid"><video src="media/mhd/ugc.mp4" poster="media/mhd/ugc.jpg" muted loop playsinline preload="none" aria-label="UGC video: The text message"></video><button class="snd" type="button" aria-pressed="false" aria-label="Sound"><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l4 6M21 9l-4 6"/></svg><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button></div><p class="cap"><b>The text message</b>UGC · 0:29</p></div>
+            <div><div class="vid"><video src="media/mhd/sunrise.mp4" poster="media/mhd/sunrise.jpg" muted loop playsinline preload="none" aria-label="Mood video: Until sunrise"></video></div><p class="cap"><b>Until sunrise</b>Mood · 0:06</p></div>
+          </div>
         </div>
       </section>
       <section class="wrap msec" aria-labelledby="m-next">
-        <div class="msec-h"><span class="n">07</span><h2 id="m-next">What comes next.</h2><p>The ads are a starting point. The plan is to test, rotate and measure.</p></div>
+        <div class="msec-h rv"><span class="n">06</span><h2 id="m-next">What comes next.</h2><p>The ads are a starting point. The plan is to test, rotate and measure.</p></div>
         <ul class="mnext">
-          <li><b>A/B testing</b><span>Static vs video with the same message. 4:5 vs 9:16 placements. One variable per test.</span></li>
-          <li><b>Rotation cadence</b><span>Keep the winners running. Add fresh variants on a fixed rhythm. Retire creative on data, not taste.</span></li>
-          <li><b>Metrics to watch</b><span>CTR and cost per visit started. Hook rate in the first 3 seconds. Days running per creative.</span></li>
+          <li class="rv"><em>A/B</em><b>A/B testing</b><span>Static vs video with the same message. 4:5 vs 9:16 placements. One variable per test.</span></li>
+          <li class="rv" style="--rd:.1s"><em>↻</em><b>Rotation cadence</b><span>Keep the winners running. Add fresh variants on a fixed rhythm. Retire creative on data, not taste.</span></li>
+          <li class="rv" style="--rd:.2s"><em>%</em><b>Metrics to watch</b><span>CTR and cost per visit started. Hook rate in the first 3 seconds. Days running per creative.</span></li>
         </ul>
       </section>
       <section class="wrap"><a class="nextb" href="brand-retail.html" data-veil="#FBF3EC"><span>Next brand</span><b>Beverage</b><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></section>
@@ -835,3 +891,19 @@ body{background:#F7F7F7} .feed::after{background:#F7F7F7}
 })();
 </script>
 <!-- /dotfx -->
+<script>
+(function(){
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var rv=[].slice.call(document.querySelectorAll('.rv'));
+  function count(el){ var t=+el.dataset.count, s=performance.now(), d=1300; if(still){el.textContent=t.toLocaleString('en-US');return}
+    (function f(n){ var p=Math.min(1,(n-s)/d), e=1-Math.pow(1-p,3); el.textContent=Math.round(t*e).toLocaleString('en-US'); if(p<1) requestAnimationFrame(f); })(s); }
+  function show(el){ el.classList.add('in'); [].forEach.call(el.querySelectorAll('[data-count]'),count); }
+  if('IntersectionObserver' in window && !still){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ show(e.target); io.unobserve(e.target); } }); },{threshold:.15, rootMargin:'0px 0px -6% 0px'});
+    rv.forEach(function(el){ io.observe(el); });
+    var vo=new IntersectionObserver(function(es){ es.forEach(function(e){ var v=e.target; if(e.isIntersecting){ v.preload='auto'; v.play().catch(function(){}); } else v.pause(); }); },{threshold:.35});
+    [].forEach.call(document.querySelectorAll('.mfilm video'),function(v){ vo.observe(v); });
+  } else { rv.forEach(show); }
+  [].forEach.call(document.querySelectorAll('.mfilm .snd'),function(b){ b.addEventListener('click',function(){ var v=b.parentNode.querySelector('video'), on=b.getAttribute('aria-pressed')!=='true'; v.muted=!on; b.setAttribute('aria-pressed',on?'true':'false'); if(on) v.play().catch(function(){}); }); });
+})();
+</script>
