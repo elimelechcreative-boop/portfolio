@@ -86,12 +86,8 @@ h2.next{margin-top:var(--l)}
 .tag img{display:block;width:100%;height:100%;object-fit:contain;background:var(--g);border-radius:20px;padding:20px}
 .tag .ph{object-fit:cover;padding:0}
 button:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
-.tag{position:relative;overflow:hidden;cursor:default}
-.tag span{position:absolute;inset:auto 0 0;max-height:100%;padding:56px 20px 18px;background:linear-gradient(to top,#1d1a1be0,#1d1a1bc7 calc(100% - 56px),#1d1a1b00);color:#fff;font-size:15px;line-height:1.5;text-align:start;opacity:0;transition:opacity .2s}
-.tag.on span,.tag:focus-visible span{opacity:1}
-@media(hover:hover){.tag:hover span{opacity:1}}
-@media(max-width:679px){.tag span{padding:36px 12px 12px;font-size:13px;line-height:1.4}}
-@media(prefers-reduced-motion:reduce){.tag span{transition:none}}
+@media(hover:hover){.tag,.areas img{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.tag:hover,.areas a:hover img{transform:scale(1.04)}li:hover,.areas a:hover{position:relative;z-index:1}}
+@media(prefers-reduced-motion:reduce){.tag,.areas img{transition:none}}
 </style>
 </head>
 <body>
@@ -222,8 +218,7 @@ null,
 ['media/design/ins-car.jpg','רק עד סוף החודש','ביטוח ישיר · גרסה לסטורי: אותם עיגולים ואותה הנחה, עם רכב סגול שנוסע אל תוך המודעה.','50% 50%'],
 ['media/design/ins-green.jpg','ביטוח רכב דיגיטלי','מודעה לסטורי: קשתות ירוקות שמובילות את העין מהכותרת אל ההנחה ואל הכפתור.','50% 50%']];
 const $=i=>document.getElementById(i);
-const brand=i=>i<6||i==36?'שפיץ · ':i>54?'':i>51?'Burlington English · ':i>47?'BE.Fashion · ':i>41?'Motivated · ':i>36?'D-ID · ':i<12||i>19?'Johnson · ':'';
-const tile=([s,n,d,pos],i,area)=>`<li${area?` style="grid-area:${area}"`:''}><button class="tag" data-i="${i}"><img src="${s}" alt="${n}"${pos?` class="ph" style="object-position:${pos}"`:''}><span>${brand(i)+d}</span></button></li>`;
+const tile=([s,n,,pos],i,area)=>`<li${area?` style="grid-area:${area}"`:''}><div class="tag"><img src="${s}" alt="${n}"${pos?` class="ph" style="object-position:${pos}"`:''}></div></li>`;
 // for each tab: [work number, grid area in the CSS]
 const sets={tags:[[0,'a'],[2,'c'],...[4,5,6,7,8,9,10,11,12,13].map(i=>[i,'abcdefghijklmn'[i]])],
 ill:[[14,'s'],[15,'d'],[1,'p'],[3,'x'],[16,'b'],[17,'a'],[18,'c'],[19,'t'],[36,'n']],
@@ -248,8 +243,6 @@ for(const l of links)l.addEventListener('click',()=>toggle(false));
 document.addEventListener('pointerdown',e=>{if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))toggle(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){toggle(false);btn.focus()}});
 addEventListener('hashchange',route);route();
-// touch screens have no hover: a tap shows the text, another tap hides it
-if(!matchMedia('(hover:hover)').matches)document.addEventListener('click',e=>{const t=e.target.closest('.tag');for(const x of document.querySelectorAll('.tag.on'))if(x!==t)x.classList.remove('on');if(t)t.classList.toggle('on')});
 }
 </script>
 </body>
